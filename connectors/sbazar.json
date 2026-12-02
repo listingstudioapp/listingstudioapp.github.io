@@ -2,9 +2,9 @@
   "format": 1,
   "id": "sbazar",
   "name": "Sbazar.cz",
-  "version": "2026.11.21.1",
+  "version": "2026.12.01.2",
   "sites": {
-    "sbazar": {"name": "Sbazar.cz", "currency": "CZK", "origins": ["https://www.sbazar.cz", "https://sbazar.cz"], "start": "https://www.sbazar.cz/nova-nabidka"}
+    "sbazar": {"name": "Sbazar.cz", "currency": "CZK", "ads": ["^/inzerat/[0-9]+-[^/]+/?$"], "origins": ["https://www.sbazar.cz", "https://sbazar.cz"], "start": "https://www.sbazar.cz/nova-nabidka"}
   },
   "limits": {"title": 50},
   "inputs": {

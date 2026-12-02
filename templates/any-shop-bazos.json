@@ -1,6 +1,7 @@
 {
  "format": "listing-studio-template",
  "version": 1,
+ "engine": "0.32.0",
  "description": "Bazoš.cz in Czech: title with sizes (60 characters), text, price and photos read from any shop that publishes its product data. Open the form in your section (e.g. sport.bazos.cz); set the category in the template, or choose it and press Fill form again.",
  "template": {
   "name": "Bazoš (any shop)",
@@ -13,7 +14,7 @@
   "inputs": {
    "title": {"mode": "template", "value": "{{title|fit:60}}{{#sizes}}, vel. {{sizes|join:/|fit:60}}{{/sizes}}"},
    "price": {"mode": "field", "value": "price"},
-   "description": {"mode": "template", "value": "{{title}}{{#brand}}\nZnačka: {{brand}}{{/brand}}{{#sizes}}\nVelikosti: {{sizes}}{{/sizes}}{{#condition=new}}\nStav: nové{{/condition}}{{#condition=used}}\nStav: použité{{/condition}}{{#description}}\n\n{{description|fit:3000|sentences}}{{/description}}"},
+   "description": {"mode": "template", "value": "{{title}}{{#brand}}\nZnačka: {{brand}}{{/brand}}{{#prices}}\nVelikosti: {{prices}}{{/prices}}{{^prices}}{{#sizes}}\nVelikosti: {{sizes}}{{/sizes}}{{/prices}}{{#condition=new}}\nStav: nové{{/condition}}{{#condition=used}}\nStav: použité{{/condition}}{{#description}}\n\n{{description|fit:3000|sentences}}{{/description}}"},
    "photos": {"mode": "field", "value": "photos"}
   }
  },
@@ -27,6 +28,7 @@
    {"id": "f-description", "name": "description", "type": "auto", "key": "description", "optional": true},
    {"id": "f-brand", "name": "brand", "type": "auto", "key": "brand", "optional": true},
    {"id": "f-sizes", "name": "sizes", "type": "auto", "key": "sizes", "optional": true},
+   {"id": "f-prices", "name": "prices", "type": "auto", "key": "prices", "optional": true},
    {"id": "f-condition", "name": "condition", "type": "auto", "key": "condition", "optional": true},
    {"id": "f-photos", "name": "photos", "type": "auto", "key": "photos"}
   ]

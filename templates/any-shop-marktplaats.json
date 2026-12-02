@@ -1,6 +1,7 @@
 {
  "format": "listing-studio-template",
  "version": 1,
+ "engine": "0.32.0",
  "description": "Marktplaats.nl in Dutch: title with sizes (60 characters), description, price, brand, condition and photos read from any shop that publishes its product data. Category: Marktplaats' suggestion, or set it in the template.",
  "template": {
   "name": "Marktplaats (any shop)",
@@ -15,7 +16,7 @@
    "condition": {"mode": "field", "value": "condition"},
    "brand": {"mode": "field", "value": "brand"},
    "price": {"mode": "field", "value": "price"},
-   "description": {"mode": "template", "value": "{{title}}{{#brand}}\nMerk: {{brand}}{{/brand}}{{#sizes}}\nMaten: {{sizes}}{{/sizes}}{{#condition=new}}\nStaat: nieuw{{/condition}}{{#condition=used}}\nStaat: gebruikt{{/condition}}{{#description}}\n\n{{description|fit:4000|sentences}}{{/description}}"},
+   "description": {"mode": "template", "value": "{{title}}{{#brand}}\nMerk: {{brand}}{{/brand}}{{#prices}}\nMaten: {{prices}}{{/prices}}{{^prices}}{{#sizes}}\nMaten: {{sizes}}{{/sizes}}{{/prices}}{{#condition=new}}\nStaat: nieuw{{/condition}}{{#condition=used}}\nStaat: gebruikt{{/condition}}{{#description}}\n\n{{description|fit:4000|sentences}}{{/description}}"},
    "photos": {"mode": "field", "value": "photos"}
   }
  },
@@ -29,6 +30,7 @@
    {"id": "f-description", "name": "description", "type": "auto", "key": "description", "optional": true},
    {"id": "f-brand", "name": "brand", "type": "auto", "key": "brand", "optional": true},
    {"id": "f-sizes", "name": "sizes", "type": "auto", "key": "sizes", "optional": true},
+   {"id": "f-prices", "name": "prices", "type": "auto", "key": "prices", "optional": true},
    {"id": "f-condition", "name": "condition", "type": "auto", "key": "condition", "optional": true},
    {"id": "f-photos", "name": "photos", "type": "auto", "key": "photos"}
   ]

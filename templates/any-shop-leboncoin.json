@@ -1,6 +1,7 @@
 {
  "format": "listing-studio-template",
  "version": 1,
+ "engine": "0.32.0",
  "description": "leboncoin.fr in French: title with sizes, description, price, brand, condition and photos read from any shop that publishes its product data. Category: one of leboncoin's suggestions after the title; set it in the template, or choose it on the form and press Fill form again.",
  "template": {
   "name": "leboncoin (any shop)",
@@ -15,7 +16,7 @@
    "photos": {"mode": "field", "value": "photos"},
    "brand": {"mode": "field", "value": "brand"},
    "condition": {"mode": "field", "value": "condition"},
-   "description": {"mode": "template", "value": "{{title}}{{#brand}}\nMarque : {{brand}}{{/brand}}{{#sizes}}\nTailles : {{sizes}}{{/sizes}}{{#condition=new}}\nÉtat : neuf{{/condition}}{{#condition=used}}\nÉtat : occasion{{/condition}}{{#description}}\n\n{{description|fit:4000|sentences}}{{/description}}"},
+   "description": {"mode": "template", "value": "{{title}}{{#brand}}\nMarque : {{brand}}{{/brand}}{{#prices}}\nTailles : {{prices}}{{/prices}}{{^prices}}{{#sizes}}\nTailles : {{sizes}}{{/sizes}}{{/prices}}{{#condition=new}}\nÉtat : neuf{{/condition}}{{#condition=used}}\nÉtat : occasion{{/condition}}{{#description}}\n\n{{description|fit:4000|sentences}}{{/description}}"},
    "price": {"mode": "field", "value": "price"}
   }
  },
@@ -29,6 +30,7 @@
    {"id": "f-description", "name": "description", "type": "auto", "key": "description", "optional": true},
    {"id": "f-brand", "name": "brand", "type": "auto", "key": "brand", "optional": true},
    {"id": "f-sizes", "name": "sizes", "type": "auto", "key": "sizes", "optional": true},
+   {"id": "f-prices", "name": "prices", "type": "auto", "key": "prices", "optional": true},
    {"id": "f-condition", "name": "condition", "type": "auto", "key": "condition", "optional": true},
    {"id": "f-photos", "name": "photos", "type": "auto", "key": "photos"}
   ]

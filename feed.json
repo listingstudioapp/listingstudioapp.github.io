@@ -24,7 +24,7 @@
                        },
                        {
                            "id":  "sbazar",
-                           "version":  "2026.11.21.1",
+                           "version":  "2026.12.01.2",
                            "file":  "connectors/sbazar.json"
                        },
                        {
@@ -34,7 +34,7 @@
                        },
                        {
                            "id":  "tutti",
-                           "version":  "2026.11.25.1",
+                           "version":  "2026.12.01.1",
                            "file":  "connectors/tutti.json"
                        },
                        {

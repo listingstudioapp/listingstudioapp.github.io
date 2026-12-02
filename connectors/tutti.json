@@ -2,10 +2,10 @@
   "format": 1,
   "id": "tutti",
   "name": "tutti.ch / anibis.ch",
-  "version": "2026.11.25.1",
+  "version": "2026.12.01.1",
   "sites": {
-    "tutti": {"name": "tutti.ch", "currency": "CHF", "origins": ["https://www.tutti.ch", "https://tutti.ch"], "start": "https://www.tutti.ch/de/listings/new"},
-    "anibis": {"name": "anibis.ch", "currency": "CHF", "origins": ["https://www.anibis.ch", "https://anibis.ch"], "start": "https://www.anibis.ch/fr/listings/new"}
+    "tutti": {"name": "tutti.ch", "currency": "CHF", "ads": ["^/(?:de|fr|it|en)/vi/(?:[^/]+/)*[0-9]+/?$"], "origins": ["https://www.tutti.ch", "https://tutti.ch"], "start": "https://www.tutti.ch/de/listings/new"},
+    "anibis": {"name": "anibis.ch", "currency": "CHF", "ads": ["^/(?:de|fr|it|en)/vi/(?:[^/]+/)*[0-9]+/?$"], "origins": ["https://www.anibis.ch", "https://anibis.ch"], "start": "https://www.anibis.ch/fr/listings/new"}
   },
   "limits": {"title": 60, "photos": 15},
   "inputs": {
