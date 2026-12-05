@@ -38,6 +38,11 @@
                            "file":  "connectors/tutti.json"
                        },
                        {
+                           "id":  "vinted",
+                           "version":  "2026.12.03.2",
+                           "file":  "connectors/vinted.json"
+                       },
+                       {
                            "id":  "wallapop",
                            "version":  "2026.11.25.1",
                            "file":  "connectors/wallapop.json"

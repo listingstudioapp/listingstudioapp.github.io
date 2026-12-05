@@ -1,0 +1,140 @@
+{
+  "format": 1,
+  "id": "vinted",
+  "name": "Vinted",
+  "version": "2026.12.03.2",
+  "engine": "0.35.0",
+  "settle": 300,
+  "sites": {
+    "vinted-sk": {"name": "Vinted.sk", "currency": "EUR", "ads": ["^/items/[0-9]+-"], "origins": ["https://www.vinted.sk"], "start": "https://www.vinted.sk/items/new"},
+    "vinted-cz": {"name": "Vinted.cz", "currency": "CZK", "ads": ["^/items/[0-9]+-"], "origins": ["https://www.vinted.cz"], "start": "https://www.vinted.cz/items/new"},
+    "vinted-pl": {"name": "Vinted.pl", "currency": "PLN", "ads": ["^/items/[0-9]+-"], "origins": ["https://www.vinted.pl"], "start": "https://www.vinted.pl/items/new"},
+    "vinted-de": {"name": "Vinted.de", "currency": "EUR", "ads": ["^/items/[0-9]+-"], "origins": ["https://www.vinted.de"], "start": "https://www.vinted.de/items/new"},
+    "vinted-at": {"name": "Vinted.at", "currency": "EUR", "ads": ["^/items/[0-9]+-"], "origins": ["https://www.vinted.at"], "start": "https://www.vinted.at/items/new"},
+    "vinted-nl": {"name": "Vinted.nl", "currency": "EUR", "ads": ["^/items/[0-9]+-"], "origins": ["https://www.vinted.nl"], "start": "https://www.vinted.nl/items/new"},
+    "vinted-be": {"name": "Vinted.be", "currency": "EUR", "ads": ["^/items/[0-9]+-"], "origins": ["https://www.vinted.be"], "start": "https://www.vinted.be/items/new"},
+    "vinted-lu": {"name": "Vinted.lu", "currency": "EUR", "ads": ["^/items/[0-9]+-"], "origins": ["https://www.vinted.lu"], "start": "https://www.vinted.lu/items/new"},
+    "vinted-fr": {"name": "Vinted.fr", "currency": "EUR", "ads": ["^/items/[0-9]+-"], "origins": ["https://www.vinted.fr"], "start": "https://www.vinted.fr/items/new"},
+    "vinted-es": {"name": "Vinted.es", "currency": "EUR", "ads": ["^/items/[0-9]+-"], "origins": ["https://www.vinted.es"], "start": "https://www.vinted.es/items/new"},
+    "vinted-it": {"name": "Vinted.it", "currency": "EUR", "ads": ["^/items/[0-9]+-"], "origins": ["https://www.vinted.it"], "start": "https://www.vinted.it/items/new"},
+    "vinted-pt": {"name": "Vinted.pt", "currency": "EUR", "ads": ["^/items/[0-9]+-"], "origins": ["https://www.vinted.pt"], "start": "https://www.vinted.pt/items/new"},
+    "vinted-lt": {"name": "Vinted.lt", "currency": "EUR", "ads": ["^/items/[0-9]+-"], "origins": ["https://www.vinted.lt"], "start": "https://www.vinted.lt/items/new"},
+    "vinted-lv": {"name": "Vinted.lv", "currency": "EUR", "ads": ["^/items/[0-9]+-"], "origins": ["https://www.vinted.lv"], "start": "https://www.vinted.lv/items/new"},
+    "vinted-ee": {"name": "Vinted.ee", "currency": "EUR", "ads": ["^/items/[0-9]+-"], "origins": ["https://www.vinted.ee"], "start": "https://www.vinted.ee/items/new"},
+    "vinted-fi": {"name": "Vinted.fi", "currency": "EUR", "ads": ["^/items/[0-9]+-"], "origins": ["https://www.vinted.fi"], "start": "https://www.vinted.fi/items/new"},
+    "vinted-gr": {"name": "Vinted.gr", "currency": "EUR", "ads": ["^/items/[0-9]+-"], "origins": ["https://www.vinted.gr"], "start": "https://www.vinted.gr/items/new"},
+    "vinted-hr": {"name": "Vinted.hr", "currency": "EUR", "ads": ["^/items/[0-9]+-"], "origins": ["https://www.vinted.hr"], "start": "https://www.vinted.hr/items/new"},
+    "vinted-si": {"name": "Vinted.si", "currency": "EUR", "ads": ["^/items/[0-9]+-"], "origins": ["https://www.vinted.si"], "start": "https://www.vinted.si/items/new"},
+    "vinted-ie": {"name": "Vinted.ie", "currency": "EUR", "ads": ["^/items/[0-9]+-"], "origins": ["https://www.vinted.ie"], "start": "https://www.vinted.ie/items/new"},
+    "vinted-uk": {"name": "Vinted.co.uk", "currency": "GBP", "ads": ["^/items/[0-9]+-"], "origins": ["https://www.vinted.co.uk"], "start": "https://www.vinted.co.uk/items/new"},
+    "vinted-se": {"name": "Vinted.se", "currency": "SEK", "ads": ["^/items/[0-9]+-"], "origins": ["https://www.vinted.se"], "start": "https://www.vinted.se/items/new"},
+    "vinted-dk": {"name": "Vinted.dk", "currency": "DKK", "ads": ["^/items/[0-9]+-"], "origins": ["https://www.vinted.dk"], "start": "https://www.vinted.dk/items/new"},
+    "vinted-ro": {"name": "Vinted.ro", "currency": "RON", "ads": ["^/items/[0-9]+-"], "origins": ["https://www.vinted.ro"], "start": "https://www.vinted.ro/items/new"},
+    "vinted-hu": {"name": "Vinted.hu", "currency": "HUF", "ads": ["^/items/[0-9]+-"], "origins": ["https://www.vinted.hu"], "start": "https://www.vinted.hu/items/new"}
+  },
+  "limits": {"title": 100, "photos": 20},
+  "inputs": {
+    "title": {"label": "Title", "hint": "Up to 100 characters.", "required": true},
+    "photos": {"label": "Photos", "hint": "Up to 20.", "required": true},
+    "description": {"label": "Description", "required": true},
+    "category": {"label": "Category", "required": true, "hint": "The path as in Vinted's list, in the language you use Vinted in, e.g. Men > Clothing > Outerwear > Jackets > Puffer jackets. Numbers work in every language: Sports > Winter sports > Ski equipment > Downhill skis is 4332 > 4344 > 4713 > 4733."},
+    "brand": {"label": "Brand", "hint": "As in Vinted's brand list, e.g. K2. Empty: choose it on the form."},
+    "size": {"label": "Size", "hint": "As Vinted shows it, e.g. M or 42 (clothes and shoes)."},
+    "condition": {"label": "Condition", "hint": "new (with tags), new without tags, very good, good or satisfactory."},
+    "colors": {"label": "Colours", "hint": "Up to two, e.g. black, grey. In English, or as Vinted names them in your language."},
+    "price": {"label": "Price", "required": true, "money": true},
+    "parcel": {"label": "Parcel size", "hint": "small, medium, large or heavy. Empty: Vinted's suggestion."},
+    "height": {"label": "Parcel height (cm)", "hint": "Large items only (skis, bikes): Vinted asks for the parcel's size."},
+    "width": {"label": "Parcel width (cm)"},
+    "length": {"label": "Parcel length (cm)"},
+    "weight": {"label": "Parcel weight (kg)"}
+  },
+  "never": ["Upload", "Save draft", "Nahrať", "Uložiť koncept", "Nahrát", "Uložit koncept", "Hochladen", "Entwurf speichern", "Uploaden", "Concept opslaan",
+    "Ajouter", "Enregistrer le brouillon", "Subir", "Guardar borrador", "Dodaj", "Zapisz wersję roboczą", "Carica", "Salva bozza"],
+  "tables": {
+    "condition": {
+      "new with tags": "6", "new": "6", "sealed": "6", "new without tags": "1",
+      "like new": "2", "very good": "2", "used": "3", "good": "3", "ok": "4", "satisfactory": "4", "defect": "4", "defective": "4"
+    },
+    "colors": {
+      "black": "BLACK", "grey": "GREY", "gray": "GREY", "white": "WHITE", "cream": "CREAM", "beige": "BODY", "apricot": "APRICOT",
+      "orange": "ORANGE", "coral": "CORAL", "red": "RED", "burgundy": "BURGUNDY", "pink": "PINK", "rose": "ROSE", "purple": "PURPLE",
+      "lilac": "LILAC", "light blue": "LIGHT-BLUE", "blue": "BLUE", "navy": "NAVY", "turquoise": "TURQUOISE", "mint": "MINT",
+      "green": "GREEN", "dark green": "DARK-GREEN", "khaki": "KHAKI", "brown": "BROWN", "mustard": "MUSTARD", "yellow": "YELLOW",
+      "silver": "SILVER", "gold": "GOLD", "multi": "VARIOUS", "multicolour": "VARIOUS", "multicolor": "VARIOUS", "various": "VARIOUS",
+      "clear": "CLEAR", "transparent": "CLEAR",
+      "zwart": "BLACK", "schwarz": "BLACK", "noir": "BLACK", "negro": "BLACK", "nero": "BLACK", "čierna": "BLACK", "černá": "BLACK", "czarny": "BLACK",
+      "wit": "WHITE", "weiß": "WHITE", "weiss": "WHITE", "blanc": "WHITE", "blanco": "WHITE", "bianco": "WHITE", "biela": "WHITE", "bílá": "WHITE", "biały": "WHITE",
+      "grijs": "GREY", "grau": "GREY", "gris": "GREY", "grigio": "GREY", "sivá": "GREY", "šedá": "GREY", "szary": "GREY",
+      "blauw": "BLUE", "blau": "BLUE", "bleu": "BLUE", "azul": "BLUE", "blu": "BLUE", "modrá": "BLUE", "niebieski": "BLUE",
+      "rood": "RED", "rot": "RED", "rouge": "RED", "rojo": "RED", "rosso": "RED", "červená": "RED", "czerwony": "RED",
+      "groen": "GREEN", "grün": "GREEN", "gruen": "GREEN", "vert": "GREEN", "verde": "GREEN", "zelená": "GREEN", "zielony": "GREEN",
+      "geel": "YELLOW", "gelb": "YELLOW", "jaune": "YELLOW", "amarillo": "YELLOW", "giallo": "YELLOW", "žltá": "YELLOW", "žlutá": "YELLOW", "żółty": "YELLOW",
+      "bruin": "BROWN", "braun": "BROWN", "marron": "BROWN", "marrón": "BROWN", "marrone": "BROWN", "hnedá": "BROWN", "hnědá": "BROWN", "brązowy": "BROWN",
+      "roze": "PINK", "rosa": "PINK", "ružová": "PINK", "růžová": "PINK", "różowy": "PINK",
+      "paars": "PURPLE", "lila": "PURPLE", "violet": "PURPLE", "fialová": "PURPLE", "fioletowy": "PURPLE",
+      "zilver": "SILVER", "silber": "SILVER", "argent": "SILVER", "plata": "SILVER", "strieborná": "SILVER", "stříbrná": "SILVER",
+      "goud": "GOLD", "or": "GOLD", "oro": "GOLD", "zlatá": "GOLD", "marine": "NAVY", "navy blue": "NAVY", "donkerblauw": "NAVY", "dunkelblau": "NAVY"
+    },
+    "parcel": {"small": "1", "medium": "2", "large": "3", "heavy": "8", "large and heavy": "8"}
+  },
+  "fields": {
+    "photos": {"title": "Photos", "widget": "upload", "locate": {"css": "input[type=file][data-testid=add-photos-input]"}, "value": {"$input": "photos"}},
+    "title": {"title": "Title", "widget": "text", "locate": {"css": "[data-testid=title--input]"}, "value": {"$input": "title"}},
+    "description": {"title": "Description", "widget": "richtext", "locate": {"css": "[data-testid=description--input]"}, "value": {"$input": "description"}},
+    "category": {
+      "title": "Category", "widget": "pick", "path": true, "wait": 4000,
+      "locate": {"css": "[data-testid=catalog-select-dropdown-input]"},
+      "list": "[data-testid=catalog-select-dropdown-content]", "option": "[id=catalog-{value}]", "options": "[id^=catalog-]:not(#catalog-search-input)",
+      "value": {"$input": "category"},
+      "empty": "No category in the template: choose it on the form (brand, size and condition appear after it), then press Fill form again. Or set Category in the template.",
+      "emptyUnless": {"field": "condition"}
+    },
+    "brand": {
+      "title": "Brand", "widget": "pick", "optional": true, "wait": 4000, "if": {"input": "brand"},
+      "locate": {"css": "[data-testid=brand-select-dropdown-input]"},
+      "list": "[data-testid=brand-select-dropdown-content]", "search": "[data-testid=brand-search--input]", "options": "[role=radio]",
+      "value": {"$input": "brand"}
+    },
+    "size": {
+      "title": "Size", "widget": "pick", "optional": true, "if": {"input": "size"},
+      "locate": {"css": "[data-testid=category-size-single-grid-input]"},
+      "list": "[data-testid=category-size-single-grid-content]", "options": "[data-testid*=-grid-option-]",
+      "value": {"$input": "size"}
+    },
+    "condition": {
+      "title": "Condition", "widget": "pick", "optional": true, "if": {"input": "condition"},
+      "locate": {"css": "[data-testid=category-condition-single-list-input]"},
+      "list": "[data-testid=category-condition-single-list-content]", "option": "[data-testid=condition-{value}]", "options": "[role=radio]", "map": "condition",
+      "value": {"$input": "condition"}
+    },
+    "colors": {
+      "title": "Colours", "widget": "pick", "optional": true, "many": 2, "if": {"input": "colors"},
+      "locate": {"css": "[data-testid=color-select-dropdown-input]"},
+      "list": "[data-testid=color-select-dropdown-content]", "option": "[data-testid=color_code_{value}]", "options": "[data-testid^=color_code_]",
+      "item": "[data-testid^=color-]", "map": "colors",
+      "value": {"$input": "colors"}
+    },
+    "price": {"title": "Price", "widget": "money", "format": {"fraction": "auto"}, "locate": {"css": "[data-testid=price-input--input]"}, "value": {"$input": "price"}},
+    "parcel": {
+      "title": "Parcel size", "widget": "pick", "optional": true, "open": false, "if": {"input": "parcel"},
+      "locate": {"css": "[data-testid=package_type_selector_2--input]"},
+      "option": "[data-testid=package_type_selector_{value}--input]", "map": "parcel",
+      "value": {"$input": "parcel"}
+    },
+    "height": {"title": "Parcel height", "widget": "text", "optional": true, "if": {"input": "height"}, "locate": {"css": "[data-testid=parcel_dimensions_height--input]"}, "value": {"$input": "height"}},
+    "width": {"title": "Parcel width", "widget": "text", "optional": true, "if": {"input": "width"}, "locate": {"css": "[data-testid=parcel_dimensions_width--input]"}, "value": {"$input": "width"}},
+    "length": {"title": "Parcel length", "widget": "text", "optional": true, "if": {"input": "length"}, "locate": {"css": "[data-testid=parcel_dimensions_length--input]"}, "value": {"$input": "length"}},
+    "weight": {"title": "Parcel weight", "widget": "text", "optional": true, "if": {"input": "weight"}, "locate": {"css": "[data-testid=parcel_weight--input]"}, "value": {"$input": "weight"}}
+  },
+  "steps": [
+    {
+      "id": "form",
+      "when": {"field": "title"},
+      "do": [
+        {"fill": ["title", "description", "category"]},
+        {"fill": ["brand", "size", "condition", "colors", "price", "parcel", "height", "width", "length", "weight", "photos"]}
+      ]
+    }
+  ]
+}

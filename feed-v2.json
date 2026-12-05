@@ -38,6 +38,11 @@
                            "file":  "connectors/tutti.json"
                        },
                        {
+                           "id":  "vinted",
+                           "version":  "2026.12.03.2",
+                           "file":  "connectors/vinted.json"
+                       },
+                       {
                            "id":  "wallapop",
                            "version":  "2026.11.25.1",
                            "file":  "connectors/wallapop.json"
@@ -120,6 +125,15 @@
                           "marketplace":  "tutti",
                           "engine":  "0.32.0",
                           "description":  "tutti.ch in German: title with sizes (60 characters), description, price in CHF, condition, a link to the product page and photos read from any shop that publishes its product data. Set the category in the template, or choose it on the form and press Fill form again."
+                      },
+                      {
+                          "id":  "any-shop-vinted",
+                          "name":  "Vinted (any shop)",
+                          "version":  "2026.12.05.1145",
+                          "file":  "templates/any-shop-vinted.json",
+                          "marketplace":  "vinted",
+                          "engine":  "0.35.0",
+                          "description":  "Vinted in English (the address is vinted.sk: change it for your country): title with sizes, description, price, brand, condition and photos from any shop that publishes its product data. Set the category in the template, or choose it on the form and press Fill form again."
                       },
                       {
                           "id":  "any-shop-wallapop",

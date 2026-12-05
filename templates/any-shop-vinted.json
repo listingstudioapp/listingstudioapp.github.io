@@ -1,0 +1,38 @@
+{
+ "format": "listing-studio-template",
+ "version": 1,
+ "engine": "0.35.0",
+ "description": "Vinted in English (the address is vinted.sk: change it for your country): title with sizes, description, price, brand, condition and photos from any shop that publishes its product data. Set the category in the template, or choose it on the form and press Fill form again.",
+ "template": {
+  "name": "Vinted (any shop)",
+  "url": "https://www.vinted.sk/items/new",
+  "path": "/*",
+  "bindings": [],
+  "connectorId": "vinted",
+  "shipping": "",
+  "ready": true,
+  "inputs": {
+   "title": {"mode": "template", "value": "{{title|fit:100}}{{#sizes}}, size {{sizes|join:/|fit:100}}{{/sizes}}"},
+   "photos": {"mode": "field", "value": "photos"},
+   "description": {"mode": "template", "value": "{{title}}{{#brand}}\nBrand: {{brand}}{{/brand}}{{#prices}}\nSizes: {{prices}}{{/prices}}{{^prices}}{{#sizes}}\nSizes: {{sizes}}{{/sizes}}{{/prices}}{{#description}}\n\n{{description|fit:2000|sentences}}{{/description}}"},
+   "brand": {"mode": "field", "value": "brand"},
+   "condition": {"mode": "field", "value": "condition"},
+   "price": {"mode": "field", "value": "price"}
+  }
+ },
+ "source": {
+  "name": "Any shop (automatic)",
+  "anyShop": true,
+  "path": "/*",
+  "fields": [
+   {"id": "f-title", "name": "title", "type": "auto", "key": "title"},
+   {"id": "f-price", "name": "price", "type": "auto", "key": "price"},
+   {"id": "f-description", "name": "description", "type": "auto", "key": "description", "optional": true},
+   {"id": "f-brand", "name": "brand", "type": "auto", "key": "brand", "optional": true},
+   {"id": "f-sizes", "name": "sizes", "type": "auto", "key": "sizes", "optional": true},
+   {"id": "f-prices", "name": "prices", "type": "auto", "key": "prices", "optional": true},
+   {"id": "f-condition", "name": "condition", "type": "auto", "key": "condition", "optional": true},
+   {"id": "f-photos", "name": "photos", "type": "auto", "key": "photos"}
+  ]
+ }
+}
