@@ -23,6 +23,11 @@
                            "file":  "connectors/marktplaats.json"
                        },
                        {
+                           "id":  "olx-ua",
+                           "version":  "2026.12.08.1",
+                           "file":  "connectors/olx-ua.json"
+                       },
+                       {
                            "id":  "sbazar",
                            "version":  "2026.12.01.2",
                            "file":  "connectors/sbazar.json"
@@ -107,6 +112,15 @@
                           "marketplace":  "marktplaats",
                           "engine":  "0.32.0",
                           "description":  "Marktplaats.nl in Dutch: title with sizes (60 characters), description, price, brand, condition and photos read from any shop that publishes its product data. Category: Marktplaats\u0027 suggestion, or set it in the template."
+                      },
+                      {
+                          "id":  "any-shop-olx-ua",
+                          "name":  "OLX.ua (any shop)",
+                          "version":  "2026.12.08.2211",
+                          "file":  "templates/any-shop-olx-ua.json",
+                          "marketplace":  "olx-ua",
+                          "engine":  "0.36.0",
+                          "description":  "OLX.ua in Ukrainian: title with sizes, description, price, brand, condition and photos from any shop that publishes its product data. OLX suggests a category from the title: check it, or set Category in the template."
                       },
                       {
                           "id":  "any-shop-sbazar",

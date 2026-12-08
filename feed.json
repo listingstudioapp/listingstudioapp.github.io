@@ -23,6 +23,11 @@
                            "file":  "connectors/marktplaats.json"
                        },
                        {
+                           "id":  "olx-ua",
+                           "version":  "2026.12.08.1",
+                           "file":  "connectors/olx-ua.json"
+                       },
+                       {
                            "id":  "sbazar",
                            "version":  "2026.12.01.2",
                            "file":  "connectors/sbazar.json"

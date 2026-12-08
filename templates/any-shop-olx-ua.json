@@ -1,0 +1,38 @@
+{
+ "format": "listing-studio-template",
+ "version": 1,
+ "engine": "0.36.0",
+ "description": "OLX.ua in Ukrainian: title with sizes, description, price, brand, condition and photos from any shop that publishes its product data. OLX suggests a category from the title: check it, or set Category in the template.",
+ "template": {
+  "name": "OLX.ua (any shop)",
+  "url": "https://www.olx.ua/d/uk/adding/",
+  "path": "/*",
+  "bindings": [],
+  "connectorId": "olx-ua",
+  "shipping": "",
+  "ready": true,
+  "inputs": {
+   "title": {"mode": "template", "value": "{{title|fit:100}}{{#sizes}}, розмір {{sizes|join:/|fit:100}}{{/sizes}}"},
+   "photos": {"mode": "field", "value": "photos"},
+   "description": {"mode": "template", "value": "{{title}}{{#brand}}\nБренд: {{brand}}{{/brand}}{{#prices}}\nРозміри: {{prices}}{{/prices}}{{^prices}}{{#sizes}}\nРозміри: {{sizes}}{{/sizes}}{{/prices}}{{#condition=new}}\nСтан: нове{{/condition}}{{#condition=used}}\nСтан: вживане{{/condition}}{{#description}}\n\n{{description|fit:4000|sentences}}{{/description}}"},
+   "brand": {"mode": "field", "value": "brand"},
+   "condition": {"mode": "field", "value": "condition"},
+   "price": {"mode": "field", "value": "price"}
+  }
+ },
+ "source": {
+  "name": "Any shop (automatic)",
+  "anyShop": true,
+  "path": "/*",
+  "fields": [
+   {"id": "f-title", "name": "title", "type": "auto", "key": "title"},
+   {"id": "f-price", "name": "price", "type": "auto", "key": "price"},
+   {"id": "f-description", "name": "description", "type": "auto", "key": "description", "optional": true},
+   {"id": "f-brand", "name": "brand", "type": "auto", "key": "brand", "optional": true},
+   {"id": "f-sizes", "name": "sizes", "type": "auto", "key": "sizes", "optional": true},
+   {"id": "f-prices", "name": "prices", "type": "auto", "key": "prices", "optional": true},
+   {"id": "f-condition", "name": "condition", "type": "auto", "key": "condition", "optional": true},
+   {"id": "f-photos", "name": "photos", "type": "auto", "key": "photos"}
+  ]
+ }
+}

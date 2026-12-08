@@ -1,0 +1,116 @@
+{
+  "format": 1,
+  "id": "olx-ua",
+  "name": "OLX.ua",
+  "version": "2026.12.08.1",
+  "engine": "0.36.0",
+  "settle": 300,
+  "sites": {
+    "olx-ua": {"name": "OLX.ua", "currency": "UAH", "ads": ["^/(d/)?(uk/)?obyavlenie/[^/]+-ID[0-9A-Za-z]+\\.html$"], "origins": ["https://www.olx.ua"], "start": "https://www.olx.ua/d/uk/adding/"}
+  },
+  "limits": {"title": 150, "photos": 8},
+  "inputs": {
+    "title": {"label": "Title", "hint": "16 to 150 characters. No phone, e-mail or link.", "required": true},
+    "photos": {"label": "Photos", "hint": "Up to 8. The first one is the cover."},
+    "description": {"label": "Description", "hint": "At least 40 characters, in Ukrainian or Russian. No phone, e-mail or link.", "required": true},
+    "category": {"label": "Category", "hint": "The path as OLX shows it in Ukrainian, e.g. Хобі, відпочинок і спорт > Спорт / відпочинок > Лижі / сноуборди. Numbers work in every language: 903 > 573 > 40. Empty: OLX suggests one from the title; check it."},
+    "condition": {"label": "Condition", "hint": "new or used (нове / вживане)."},
+    "seller": {"label": "Private or business", "hint": "private or business. Empty: choose it on the form."},
+    "size": {"label": "Size", "hint": "As OLX shows it, e.g. M or 42 (clothes and shoes)."},
+    "color": {"label": "Colour", "hint": "One colour, in English or as OLX names it, e.g. black or Чорний."},
+    "brand": {"label": "Brand", "hint": "As in OLX's brand list for the category, e.g. Nike."},
+    "price": {"label": "Price", "hint": "In hryvnias (грн).", "required": true, "money": true},
+    "negotiable": {"label": "Price is negotiable", "hint": "yes to switch on Договірна."}
+  },
+  "never": ["Опублікувати", "Опубликовать", "Попередній перегляд", "Предварительный просмотр"],
+  "tables": {
+    "condition": {
+      "new": "new", "used": "used", "like new": "used", "very good": "used", "good": "used", "ok": "used", "satisfactory": "used",
+      "нове": "new", "новий": "new", "нова": "new", "новое": "new", "новый": "new", "вживане": "used", "вживаний": "used", "б/у": "used", "бу": "used", "б/в": "used"
+    },
+    "seller": {
+      "private": "private", "person": "private", "приватна особа": "private", "частное лицо": "private",
+      "business": "business", "company": "business", "shop": "business", "бізнес": "business", "бизнес": "business"
+    },
+    "size": {
+      "xs": "34 / XS / 42", "s": "36 / S / 44", "m": "38 / M / 46", "l": "40 / L / 48", "xl": "42 / XL / 50",
+      "xxl": "44 / XXL / 52", "2xl": "44 / XXL / 52", "xxxl": "46 / XXXL / 54", "3xl": "46 / XXXL / 54", "one size": "One size"
+    },
+    "color": {
+      "white": "Білий", "grey": "Сірий", "gray": "Сірий", "black": "Чорний", "light blue": "Блакитний", "blue": "Синій", "navy": "Синій",
+      "purple": "Фіолетовий", "violet": "Фіолетовий", "pink": "Рожевий", "yellow": "Жовтий", "orange": "Помаранчевий", "burgundy": "Бордовий",
+      "red": "Червоний", "brown": "Коричневий", "light green": "Салатовий", "lime": "Салатовий", "green": "Зелений", "beige": "Бежевий",
+      "turquoise": "Бірюзовий", "gold": "Золотий", "khaki": "Хакі", "multi": "Різнокольоровий", "multicolour": "Різнокольоровий", "multicolor": "Різнокольоровий",
+      "белый": "Білий", "серый": "Сірий", "черный": "Чорний", "чёрный": "Чорний", "голубой": "Блакитний", "синий": "Синій", "фиолетовый": "Фіолетовий",
+      "розовый": "Рожевий", "желтый": "Жовтий", "жёлтый": "Жовтий", "оранжевый": "Помаранчевий", "бордовый": "Бордовий", "красный": "Червоний",
+      "коричневый": "Коричневий", "салатовый": "Салатовий", "зеленый": "Зелений", "зелёный": "Зелений", "бежевый": "Бежевий", "бирюзовый": "Бірюзовий",
+      "золотой": "Золотий", "хаки": "Хакі", "разноцветный": "Різнокольоровий"
+    }
+  },
+  "fields": {
+    "title": {"title": "Title", "widget": "text", "locate": {"css": "input#title"}, "value": {"$input": "title"}},
+    "category": {
+      "title": "Category", "widget": "pick", "path": true, "wait": 4000,
+      "locate": {"css": "[data-testid=posting-select-category] [role=button]"},
+      "list": "[role=dialog]:has([data-categoryid])", "option": "[data-categoryid='{value}']",
+      "options": "[data-testid=head-category-item],[data-testid=category-item-parent],[data-testid=nested-category-item]",
+      "value": {"$input": "category"},
+      "whenEmpty": "No category in the template: the category OLX suggested from the title is used. Check it, or set Category in the template."
+    },
+    "description": {"title": "Description", "widget": "text", "locate": {"css": "textarea#description"}, "value": {"$input": "description"}},
+    "price": {"title": "Price", "widget": "money", "format": {"fraction": "auto"}, "locate": {"css": "input[data-testid=price-input]"}, "value": {"$input": "price"}},
+    "negotiable": {
+      "title": "Negotiable", "widget": "toggle", "optional": true, "if": {"input": "negotiable", "in": ["true", "yes", "1", "так", "да"]},
+      "locate": {"labels": ["Договірна", "Договорная"]}, "value": true
+    },
+    "seller": {
+      "title": "Private or business", "widget": "pick", "optional": true, "open": false, "if": {"input": "seller"},
+      "locate": {"css": "[data-cy=private_business_private]"},
+      "option": "[data-cy=private_business_{value}]", "map": "seller",
+      "value": {"$input": "seller"}
+    },
+    "condition": {
+      "title": "Condition", "widget": "pick", "optional": true, "open": false, "if": {"input": "condition"},
+      "locate": {"css": "[data-cy='parameters.state_used']"},
+      "option": "[data-cy='parameters.state_{value}']", "map": "condition",
+      "value": {"$input": "condition"}
+    },
+    "size": {
+      "title": "Size", "widget": "pick", "optional": true, "focus": true, "if": {"input": "size"},
+      "locate": {"css": "[data-cy='parameters.size'] input[role=combobox]"},
+      "list": "[role=listbox]", "options": "[role=option]", "map": "size",
+      "value": {"$input": "size"}
+    },
+    "color": {
+      "title": "Colour", "widget": "pick", "optional": true, "focus": true, "if": {"input": "color"},
+      "locate": {"css": "[data-cy='parameters.color'] input[role=combobox]"},
+      "list": "[role=listbox]", "options": "[role=option]", "map": "color",
+      "value": {"$input": "color"}
+    },
+    "brand": {
+      "title": "Brand", "widget": "pick", "optional": true, "focus": true, "if": {"input": "brand"},
+      "locate": {"css": "[data-cy='parameters.brand'] input[role=combobox]"},
+      "list": "[role=listbox]", "options": "[role=option]",
+      "value": {"$input": "brand"}
+    },
+    "photos": {"title": "Photos", "widget": "upload", "optional": true, "locate": {"css": "input[type=file][data-testid=attach-photos-input]", "first": true}, "value": {"$input": "photos"}}
+  },
+  "steps": [
+    {
+      "id": "title",
+      "when": {"field": "title"},
+      "do": [
+        {"fill": ["title"]},
+        {"advance": "Продовжити", "to": "form"}
+      ]
+    },
+    {
+      "id": "form",
+      "when": {"field": "description"},
+      "do": [
+        {"fill": ["title", "category"]},
+        {"fill": ["description", "seller", "condition", "size", "color", "brand", "price", "negotiable", "photos"]}
+      ]
+    }
+  ]
+}
